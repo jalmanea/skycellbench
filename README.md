@@ -110,7 +110,9 @@ Each run has 0.5 s to attach, 0.3 s of traffic to settle and 2 s that are measur
 - `experiments/`: link-curve measurement, scorer agreement check, RL training, controller
   comparison, reference search, the scene checks (`scene_gap.py`, `scene_gap_ns3.py`,
   `los_curve.py`), the moving-users tests (`moving_scene.py`, `moving_limit.py`,
-  `moving_react.py`, `moving_foresight.py`), and their results.
+  `moving_react.py`, `moving_foresight.py`), the held-out runner and its tables (`heldout.py`,
+  `analyse_heldout.py`), the cross-machine ns-3 check (`ns3_machine_check.py`), the Ibex job
+  script (`ibex/run.sbatch`), and their results.
 - `viewer/`: a static web page that shows a scene, an instance and an answer in 3-D (below).
 - `tests/`: `python -m pytest tests`.
 
@@ -149,10 +151,51 @@ kept in `viewer/dronerts` with its licence and a list of what was changed; Three
 From Python: `skycellbench.generate(seed, task, scene=None)`, `skycellbench.score_fast(inst, uavs)`,
 `skycellbench.score_ns3(inst, uavs)`, and for the blind task `inst.public()` and `skycellbench.Probe(inst)`.
 
+## Results on the held-out sets
+
+The reported results, run once under the frozen `PROTOCOL.md` (protocol commit `ea55daf`, run
+from commit `be87ae2` with a clean tree) on Ibex, which is the reporting machine
+(`PROTOCOL.md`, section 8). 30 instances per task on each ground; mean ns-3 score over the
+instances, 95% bootstrap interval in the files. Random and the searches are the mean of 3 seeds
+per instance. The reference is the 200,000-call search with full knowledge, closed-form, in
+brackets. No answer was invalid or over its budget.
+
+| Task | Ground | Do-nothing | Random | k-means (3 calls) | Search, 30 calls | RL (29 calls) | Search, 4,000 calls | Reference |
+|---|---|---|---|---|---|---|---|---|
+| `place` | flat | 0.197 | 0.408 | **0.712** | 0.681 | 0.569 | 0.756 | (0.860) |
+| `place` | scene | 0.220 | 0.442 | **0.619** | 0.610 | 0.493 | 0.719 | (0.832) |
+| `constrained` | flat | 0.061 | 0.204 | 0.224 | **0.297** | 0.284 | 0.491 | (0.634) |
+| `constrained` | scene | 0.087 | 0.260 | 0.277 | **0.395** | 0.366 | 0.542 | (0.652) |
+| `blind` | flat | 0.188 | 0.408 | not allowed | **0.580** | 0.561 | not allowed | (0.851) |
+| `blind` | scene | 0.211 | 0.448 | not allowed | **0.570** | 0.520 | not allowed | (0.834) |
+
+Bold: best at 30 calls or fewer. RL on the scene is the policy trained on the scene. Paired by
+instance (mean difference, 95% interval, instances won):
+
+- At 30 calls or fewer, k-means is best on `place` on flat ground (+0.031 [+0.014, +0.047] over
+  search, 24 of 30) and tied with search on the scene (+0.009 [−0.007, +0.027]). On
+  `constrained` search beats k-means by 0.073 (flat) and 0.118 (scene), on 28 of 30 each. RL is
+  clearly behind on `place` (0.11 to 0.14) and on `blind` on the scene (0.050 [+0.028, +0.071]);
+  against search on `constrained`, and on `blind` on flat ground, the interval includes 0.
+- 4,000 calls instead of 30 gain 0.075 to 0.194 and win every instance of every task on both
+  grounds. Search at 4,000 calls is still 0.11 to 0.15 below the reference (a closed-form score,
+  which runs 0.03 to 0.06 above ns-3), and the controllers at 30 calls or fewer are 0.25 to
+  0.34 below it.
+- RL trained on the scene against RL trained on flat ground, both on the scene: +0.071
+  [+0.021, +0.123] on `constrained`, +0.012 [−0.010, +0.035] on `blind`, −0.000 on `place`.
+
+Files: `experiments/results/heldout/heldout.txt` and `heldout-cincinnati-downtown.txt` (every
+table and paired difference, sum throughput, 5th-percentile user, wall time); the `.jsonl`
+beside them holds every answer with both scores; `experiments/results/headroom-heldout*.jsonl`
+the reference answers. Reproduce with `experiments/ibex/run.sbatch` (`JOB=answers` and
+`JOB=reference`, `SET=heldout` and `SET=heldout-cincinnati-downtown`), then
+`experiments/analyse_heldout.py <set>`. The development numbers in the sections below were
+scored on macOS; single ns-3 scores from there differ from Ibex by up to 0.08, rankings do not.
+
 ## Not done yet
 
-The held-out run with ns-3 on both grounds, under the frozen `PROTOCOL.md`; then an LLM
-controller, which the protocol allows to be added later under fixed rules; and the licence.
+An LLM controller, which the protocol allows to be added later under fixed rules and run once on
+the same held-out sets; and the licence.
 
 ## Do the two scorers agree?
 
@@ -187,7 +230,7 @@ standard deviation of the score is 0.0015 on average and 0.005 at most.
 
 Every controller on the 10 public instances of each task (3, 5 or 8 UAVs, 150 to 250 users),
 mean ns-3 score, with the closed-form score in brackets. These are development numbers, not
-reported results: the held-out set has not been scored.
+reported results; the reported ones are above.
 
 | Task | Do-nothing | Random | k-means (3 calls) | RL (29 calls) | Search, 30 calls | Search, 4,000 calls | Reference, 200,000 calls |
 |---|---|---|---|---|---|---|---|

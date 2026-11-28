@@ -1,0 +1,84 @@
+heldout-cincinnati-downtown: 1050 answers; commit, protocol commit, clean tree: [('be87ae2b2147d72d9ba13e8e52c6bd59a082e194', 'ea55daf13e4abb76eeff8aba1c623c1ff34a7249', True)]
+
+place: 30 instances
+  track    controller         ns-3 [95% interval]      closed-form  invalid  calls  sum thr  p5 user  wall s
+  low      Do-nothing         0.220 [0.182, 0.260]           0.289     0/30      0     30.9    0.030     0.0
+  low      Random             0.442 [0.421, 0.462]           0.467     0/90      0     74.4    0.047     0.0
+  low      k-means            0.619 [0.596, 0.641]           0.668     0/30      3    107.1    0.122     0.1
+  low      Search, 30         0.610 [0.584, 0.635]           0.661     0/90     30    104.6    0.108     0.1
+  low      RL, scene-trained  0.493 [0.465, 0.520]           0.525     0/30     30     84.4    0.058     0.5
+  high     Search, 4,000      0.719 [0.699, 0.737]           0.796     0/90   4000    127.5    0.145    17.5
+  transfer RL                 0.493 [0.465, 0.520]           0.520     0/30     30     81.4    0.076     0.4
+  level    Reference          (0.832) [0.804, 0.859]     closed-form, 30 of 30 instances
+
+  paired by instance, ns-3: row minus column, mean [95% interval], instances won
+  Do-nothing                     minus Random                        -0.221 [-0.265, -0.177]  1/30  *
+  Do-nothing                     minus k-means                       -0.398 [-0.445, -0.352]  0/30  *
+  Do-nothing                     minus Search, 30                    -0.390 [-0.432, -0.348]  0/30  *
+  Do-nothing                     minus RL, scene-trained             -0.272 [-0.322, -0.223]  0/30  *
+  Do-nothing                     minus RL (transfer)                 -0.273 [-0.316, -0.230]  0/30  *
+  Random                         minus k-means                       -0.177 [-0.197, -0.158]  0/30  *
+  Random                         minus Search, 30                    -0.169 [-0.191, -0.146]  0/30  *
+  Random                         minus RL, scene-trained             -0.051 [-0.073, -0.028]  5/30  *
+  Random                         minus RL (transfer)                 -0.052 [-0.077, -0.026]  6/30  *
+  k-means                        minus Search, 30                    +0.009 [-0.007, +0.027]  12/30
+  k-means                        minus RL, scene-trained             +0.126 [+0.100, +0.152]  29/30  *
+  k-means                        minus RL (transfer)                 +0.125 [+0.101, +0.151]  29/30  *
+  Search, 30                     minus RL, scene-trained             +0.117 [+0.087, +0.148]  27/30  *
+  Search, 30                     minus Search, 4,000                 -0.109 [-0.129, -0.091]  0/30  *
+  Search, 30                     minus RL (transfer)                 +0.117 [+0.093, +0.141]  28/30  *
+  RL, scene-trained              minus RL (transfer)                 -0.000 [-0.034, +0.033]  14/30
+  Search, 4,000                  minus RL (transfer)                 +0.225 [+0.200, +0.252]  30/30  *
+
+constrained: 30 instances
+  track    controller         ns-3 [95% interval]      closed-form  invalid  calls  sum thr  p5 user  wall s
+  low      Do-nothing         0.087 [0.068, 0.109]           0.126     0/30      0     12.1    0.006     0.1
+  low      Random             0.260 [0.219, 0.301]           0.283     0/90      0     43.6    0.014     0.2
+  low      k-means            0.277 [0.235, 0.319]           0.294     0/30      3     47.9    0.017     0.3
+  low      Search, 30         0.395 [0.369, 0.421]           0.423     0/90     30     67.4    0.020     0.2
+  low      RL, scene-trained  0.366 [0.325, 0.407]           0.386     0/30     30     62.4    0.025     0.5
+  high     Search, 4,000      0.542 [0.513, 0.571]           0.588     0/90   4000     92.6    0.044    22.9
+  transfer RL                 0.295 [0.260, 0.329]           0.306     0/30     30     49.7    0.018     0.3
+  level    Reference          (0.652) [0.616, 0.688]     closed-form, 30 of 30 instances
+
+  paired by instance, ns-3: row minus column, mean [95% interval], instances won
+  Do-nothing                     minus Random                        -0.173 [-0.215, -0.133]  0/30  *
+  Do-nothing                     minus k-means                       -0.189 [-0.237, -0.142]  3/30  *
+  Do-nothing                     minus Search, 30                    -0.308 [-0.342, -0.274]  0/30  *
+  Do-nothing                     minus RL, scene-trained             -0.279 [-0.328, -0.229]  1/30  *
+  Do-nothing                     minus RL (transfer)                 -0.208 [-0.246, -0.167]  1/30  *
+  Random                         minus k-means                       -0.016 [-0.067, +0.034]  13/30
+  Random                         minus Search, 30                    -0.134 [-0.172, -0.098]  2/30  *
+  Random                         minus RL, scene-trained             -0.105 [-0.164, -0.048]  6/30  *
+  Random                         minus RL (transfer)                 -0.034 [-0.083, +0.012]  11/30
+  k-means                        minus Search, 30                    -0.118 [-0.158, -0.082]  2/30  *
+  k-means                        minus RL, scene-trained             -0.089 [-0.155, -0.026]  13/30  *
+  k-means                        minus RL (transfer)                 -0.018 [-0.068, +0.030]  15/30
+  Search, 30                     minus RL, scene-trained             +0.029 [-0.015, +0.072]  20/30
+  Search, 30                     minus Search, 4,000                 -0.147 [-0.166, -0.129]  0/30  *
+  Search, 30                     minus RL (transfer)                 +0.100 [+0.061, +0.143]  25/30  *
+  RL, scene-trained              minus RL (transfer)                 +0.071 [+0.021, +0.123]  23/30  *
+  Search, 4,000                  minus RL (transfer)                 +0.247 [+0.207, +0.290]  30/30  *
+
+blind: 30 instances
+  track    controller         ns-3 [95% interval]      closed-form  invalid  calls  sum thr  p5 user  wall s
+  low      Do-nothing         0.211 [0.176, 0.247]           0.277     0/30      0     30.3    0.032     0.0
+  low      Random             0.448 [0.427, 0.470]           0.472     0/90      0     76.2    0.047     0.0
+  low      Search, 30         0.570 [0.546, 0.595]           0.613     0/90     30     97.2    0.080     0.2
+  low      RL, scene-trained  0.520 [0.490, 0.552]           0.557     0/30     30     88.6    0.066     0.5
+  transfer RL                 0.508 [0.484, 0.532]           0.539     0/30     30     85.6    0.077     0.5
+  level    Reference          (0.834) [0.805, 0.862]     closed-form, 30 of 30 instances
+
+  paired by instance, ns-3: row minus column, mean [95% interval], instances won
+  Do-nothing                     minus Random                        -0.237 [-0.278, -0.197]  0/30  *
+  Do-nothing                     minus Search, 30                    -0.359 [-0.398, -0.320]  0/30  *
+  Do-nothing                     minus RL, scene-trained             -0.309 [-0.357, -0.261]  0/30  *
+  Do-nothing                     minus RL (transfer)                 -0.297 [-0.335, -0.261]  0/30  *
+  Random                         minus Search, 30                    -0.122 [-0.137, -0.108]  0/30  *
+  Random                         minus RL, scene-trained             -0.072 [-0.093, -0.051]  4/30  *
+  Random                         minus RL (transfer)                 -0.060 [-0.079, -0.040]  3/30  *
+  Search, 30                     minus RL, scene-trained             +0.050 [+0.028, +0.071]  24/30  *
+  Search, 30                     minus RL (transfer)                 +0.062 [+0.047, +0.078]  27/30  *
+  RL, scene-trained              minus RL (transfer)                 +0.012 [-0.010, +0.035]  17/30
+
+* the interval does not include 0
